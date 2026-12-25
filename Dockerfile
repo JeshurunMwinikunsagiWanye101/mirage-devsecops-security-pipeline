@@ -1,11 +1,13 @@
-FROM python:3.13-slim-bookworm
+FROM python:3.13-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
 WORKDIR /app
 
-RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
+RUN apt-get update && apt-get upgrade -y \
+    && (apt-get purge -y python3-setuptools python3-wheel || true) \
+    && rm -rf /var/lib/apt/lists/* \
     && groupadd --system app && useradd --system --gid app --no-create-home app
 
 COPY requirements.txt .
