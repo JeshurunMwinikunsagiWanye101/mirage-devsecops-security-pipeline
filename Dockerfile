@@ -14,7 +14,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
     && pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" wheel \
     && rm -rf /usr/local/lib/python3.13/ensurepip \
-    && find /usr/lib /usr/local/lib -maxdepth 6 -name "setuptools-*.dist-info" ! -path "/usr/local/lib/python3.13/site-packages/*" -exec rm -rf {} + 2>/dev/null; true
+    && find /usr/lib /usr/local/lib -maxdepth 6 \( -iname "setuptools*.dist-info" -o -iname "setuptools*.egg-info" \) ! -path "/usr/local/lib/python3.13/site-packages/*" -exec rm -rf {} + 2>/dev/null; \
+    rm -rf /usr/lib/python3/dist-packages/setuptools /usr/lib/python3/dist-packages/pkg_resources 2>/dev/null; true
 
 COPY sample_app ./sample_app
 
