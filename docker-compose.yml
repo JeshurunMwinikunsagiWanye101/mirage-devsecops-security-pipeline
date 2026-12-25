@@ -1,0 +1,21 @@
+services:
+  sample-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mirage-sample-app:local
+    container_name: mirage-sample-app
+    environment:
+      APP_NAME: mirage-sample-app
+    ports:
+      - "8000:8000"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

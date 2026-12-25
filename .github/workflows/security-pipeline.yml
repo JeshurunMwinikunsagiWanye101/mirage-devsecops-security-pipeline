@@ -1,0 +1,88 @@
+name: DevSecOps Security Pipeline
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-tests:
+    name: Lint, tests, SAST, dependency & secret scans
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt pytest ruff bandit pip-audit
+      - name: Lint (Ruff)
+        run: ruff check sample_app pipeline scripts tests
+      - name: Unit tests (pytest)
+        run: python -m pytest -q
+      - name: SAST (Bandit)
+        run: bandit -r sample_app pipeline scripts -q
+      - name: Dependency audit (pip-audit)
+        run: pip-audit -r requirements.txt
+      - name: Secret scan (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate SBOM (CycloneDX)
+        run: |
+          python -c "from pathlib import Path; from pipeline.sbom import write_sbom; write_sbom(Path('requirements.txt'), Path('sbom.cyclonedx.json'))"
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.cyclonedx.json
+
+  container:
+    name: Build and scan container (Trivy)
+    runs-on: ubuntu-latest
+    needs: quality-and-tests
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build container image
+        run: docker build -t mirage-sample-app:${{ github.sha }} .
+      - name: Scan image (Trivy HIGH/CRITICAL gate)
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          image-ref: mirage-sample-app:${{ github.sha }}
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+          format: table
+
+  manifests:
+    name: Validate Kubernetes manifests
+    runs-on: ubuntu-latest
+    needs: quality-and-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install validator deps
+        run: python -m pip install pyyaml
+      - name: Static manifest validation
+        run: python -c "from pathlib import Path; from pipeline.manifests import validate_manifests; p=validate_manifests(Path('k8s')); print(p); raise SystemExit(1 if p else 0)"
+
+  gate:
+    name: Security gate summary
+    runs-on: ubuntu-latest
+    needs: [quality-and-tests, container, manifests]
+    if: always()
+    steps:
+      - name: Report gate outcome honestly
+        run: |
+          echo "quality-and-tests: ${{ needs.quality-and-tests.result }}"
+          echo "container: ${{ needs.container.result }}"
+          echo "manifests: ${{ needs.manifests.result }}"
+          if [ "${{ needs.quality-and-tests.result }}" != "success" ] || [ "${{ needs.container.result }}" != "success" ] || [ "${{ needs.manifests.result }}" != "success" ]; then
+            echo "SECURITY GATE: FAIL"
+            exit 1
+          fi
+          echo "SECURITY GATE: PASS"
