@@ -49,7 +49,7 @@ jobs:
       - name: Build container image
         run: docker build -t mirage-sample-app:${{ github.sha }} .
       - name: Debug setuptools copies (temporary)
-        run: docker run --rm mirage-sample-app:${{ github.sha }} sh -c "echo '--METADATA-70--'; grep -rsl '^Version: 70' /usr/local/lib /usr/lib 2>/dev/null | head -20; echo '--WHLS--'; find / -name '*.whl' -not -path '/proc/*' -not -path '/sys/*' 2>/dev/null | head -20; echo '--EGGINFO--'; find / -iname '*.egg-info' -not -path '/proc/*' -not -path '/sys/*' 2>/dev/null | head -20"
+        run: docker run --rm mirage-sample-app:${{ github.sha }} sh -c "echo METADATA70; grep -rsl '^Version:.70' /usr/local/lib /usr/lib 2>/dev/null | head -20; echo WHLS; find / -name '*.whl' -not -path '/proc/*' -not -path '/sys/*' 2>/dev/null | head -20; echo EGGINFO; find / -iname '*.egg-info' -not -path '/proc/*' -not -path '/sys/*' 2>/dev/null | head -20"
       - name: Install Trivy (official install script)
         run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
       - name: Scan image (Trivy HIGH/CRITICAL gate)
