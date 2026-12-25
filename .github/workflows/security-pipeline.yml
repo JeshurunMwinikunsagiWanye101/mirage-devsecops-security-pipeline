@@ -47,7 +47,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build container image
-        run: docker build -t mirage-sample-app:${{ github.sha }} .
+        run: docker build --provenance=false --sbom=false -t mirage-sample-app:${{ github.sha }} .
       - name: Install Trivy (official install script)
         run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
       - name: Debug trivy finding target (temporary)
