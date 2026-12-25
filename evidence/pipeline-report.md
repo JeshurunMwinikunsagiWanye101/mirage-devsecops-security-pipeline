@@ -1,11 +1,11 @@
 # DevSecOps Pipeline Report (local run)
 
-- Generated (UTC): 2026-12-25T00:52:36.216487+00:00
+- Generated (UTC): 2026-12-25T01:18:35.986433+00:00
 - Verdict: **PASS_WITH_SKIPS**
 
 | Check | Status | Detail |
 |---|---|---|
-| unit-tests | PASS | exit=0; 12 passed, 1 warning in 0.70s |
+| unit-tests | PASS | exit=0; 12 passed, 1 warning in 0.66s |
 | lint-ruff | PASS | exit=0; All checks passed! |
 | sast-bandit | PASS | exit=0; (no output) |
 | dependency-audit-pip-audit | PASS | exit=0; No known vulnerabilities found |
@@ -25,7 +25,7 @@
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-12 passed, 1 warning in 0.70s
+12 passed, 1 warning in 0.66s
 ```
 
 ### lint-ruff
@@ -41,8 +41,8 @@ All checks passed!
 ### dependency-audit-pip-audit
 ```
 WARNING:venv:Actual environment location may have moved due to redirects, links or junctions.
-  Requested location: "C:\Users\ALIENW~1\AppData\Local\Temp\tmpojtyioga\Scripts\python.exe"
-  Actual location:    "C:\Users\ALIENWARE\AppData\Local\Temp\tmpojtyioga\Scripts\python.exe"
+  Requested location: "C:\Users\ALIENW~1\AppData\Local\Temp\tmpf0n6ol2_\Scripts\python.exe"
+  Actual location:    "C:\Users\ALIENWARE\AppData\Local\Temp\tmpf0n6ol2_\Scripts\python.exe"
 No known vulnerabilities found
 ```
 

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-25T00:52:36.216487+00:00",
+  "generated_utc": "2026-12-25T01:18:35.986433+00:00",
   "environment": "local (authoring machine); GitHub Actions stages run separately in CI",
   "verdict": "PASS_WITH_SKIPS",
   "passed": true,
@@ -7,7 +7,7 @@
     {
       "check": "unit-tests",
       "status": "PASS",
-      "detail": "exit=0; 12 passed, 1 warning in 0.70s",
+      "detail": "exit=0; 12 passed, 1 warning in 0.66s",
       "source": "local"
     },
     {

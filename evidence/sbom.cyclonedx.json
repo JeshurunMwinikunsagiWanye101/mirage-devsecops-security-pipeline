@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:a8ba49df-d501-4dfa-919f-24b855795158",
+  "serialNumber": "urn:uuid:b97a5a2d-1ddf-415c-a2ae-ac9ad38c20dd",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T00:52:36Z",
+    "timestamp": "2026-12-25T01:18:35Z",
     "component": {
       "type": "application",
       "name": "mirage-sample-app",
@@ -24,6 +24,13 @@
       "bom-ref": "pkg:pypi/fastapi",
       "purl": "pkg:pypi/fastapi@0.168.4",
       "version": "0.168.4"
+    },
+    {
+      "type": "library",
+      "name": "httpx",
+      "bom-ref": "pkg:pypi/httpx",
+      "purl": "pkg:pypi/httpx@0.28.1",
+      "version": "0.28.1"
     },
     {
       "type": "library",
