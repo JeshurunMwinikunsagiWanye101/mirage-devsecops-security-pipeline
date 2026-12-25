@@ -1,0 +1,56 @@
+{
+  "generated_utc": "2026-12-25T00:52:36.216487+00:00",
+  "environment": "local (authoring machine); GitHub Actions stages run separately in CI",
+  "verdict": "PASS_WITH_SKIPS",
+  "passed": true,
+  "checks": [
+    {
+      "check": "unit-tests",
+      "status": "PASS",
+      "detail": "exit=0; 12 passed, 1 warning in 0.70s",
+      "source": "local"
+    },
+    {
+      "check": "lint-ruff",
+      "status": "PASS",
+      "detail": "exit=0; All checks passed!",
+      "source": "local"
+    },
+    {
+      "check": "sast-bandit",
+      "status": "PASS",
+      "detail": "exit=0; (no output)",
+      "source": "local"
+    },
+    {
+      "check": "dependency-audit-pip-audit",
+      "status": "PASS",
+      "detail": "exit=0; No known vulnerabilities found",
+      "source": "local"
+    },
+    {
+      "check": "secret-scan-local",
+      "status": "PASS",
+      "detail": "0 findings",
+      "source": "local"
+    },
+    {
+      "check": "k8s-manifest-validation",
+      "status": "PASS",
+      "detail": "all manifests valid",
+      "source": "local"
+    },
+    {
+      "check": "sbom-generation",
+      "status": "PASS",
+      "detail": "wrote sbom.cyclonedx.json",
+      "source": "local"
+    },
+    {
+      "check": "container-build-trivy",
+      "status": "NOT_EXECUTED",
+      "detail": "Missing tool(s): trivy",
+      "source": "local"
+    }
+  ]
+}

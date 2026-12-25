@@ -1,0 +1,9 @@
+Mirage DevSecOps — local deployment & rollback demonstration
+UTC: 2026-12-25T00:52:36.394059+00:00
+Scope: local filesystem simulation. NOT a Kubernetes cluster deployment.
+
+STEP 1 deploy v1: gate=PASS health=ok -> current=v1
+STEP 2 attempt v2: gate verdict=FAIL -> promotion REFUSED
+STEP 3 forced v2 live (to demonstrate rollback); rolling back...
+STEP 4 rollback complete: current=v1
+VERIFY current=v1 health_ok=True -> PASS
