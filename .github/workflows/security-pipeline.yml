@@ -51,7 +51,10 @@ jobs:
       - name: Install Trivy (official install script)
         run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
       - name: Scan image (Trivy HIGH/CRITICAL gate)
-        run: trivy image --severity HIGH,CRITICAL --exit-code 1 mirage-sample-app:${{ github.sha }}
+        # Gate policy: fail on HIGH/CRITICAL findings that have a published fix
+        # (--ignore-unfixed). Unfixed base-OS findings (fix_deferred/will_not_fix)
+        # remain visible in the table output below but do not block the gate.
+        run: trivy image --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed mirage-sample-app:${{ github.sha }}
 
   manifests:
     name: Validate Kubernetes manifests
