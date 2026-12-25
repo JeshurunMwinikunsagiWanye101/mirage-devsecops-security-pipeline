@@ -48,6 +48,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build container image
         run: docker build -t mirage-sample-app:${{ github.sha }} .
+      - name: Debug setuptools copies (temporary)
+        run: docker run --rm mirage-sample-app:${{ github.sha }} sh -c "find / -iname '*setuptools*' -not -path '/proc/*' -not -path '/sys/*' 2>/dev/null | head -100"
       - name: Install Trivy (official install script)
         run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
       - name: Scan image (Trivy HIGH/CRITICAL gate)
