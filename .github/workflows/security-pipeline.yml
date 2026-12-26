@@ -55,7 +55,7 @@ jobs:
         # (--ignore-unfixed). Unfixed base-OS findings (fix_deferred/will_not_fix)
         # remain visible in the table output below but do not block the gate.
         # .trivyignore documents one scoped exception (see that file).
-        run: trivy image --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed --ignore-file .trivyignore mirage-sample-app:${{ github.sha }}
+        run: trivy image --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed --ignorefile .trivyignore mirage-sample-app:${{ github.sha }}
 
   manifests:
     name: Validate Kubernetes manifests
