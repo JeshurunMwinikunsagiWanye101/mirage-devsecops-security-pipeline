@@ -44,3 +44,15 @@ Docker daemon not running and Trivy not installed in the authoring environment. 
 ## Decision
 
 **CONDITIONAL PASS** (PASS_WITH_SKIPS locally). The container/Trivy stages must be observed passing in GitHub Actions after publication; until then they remain honestly unverified locally.
+
+## Addendum — GitHub Actions verification (2026-12-26)
+
+After publication, the CI workflow ran repeatedly and was fixed in the open:
+
+1. Fresh-environment pytest failed (Starlette TestClient needs httpx) — fixed by adding httpx to requirements and the CI install step.
+2. Trivy Action pin \quasecurity/trivy-action@0.24.0\ did not exist — replaced with Trivy's official install script.
+3. Trivy then found real base-image HIGH/CRITICAL CVEs — Dockerfile hardened (python:3.13-slim-bookworm, OS upgrades, setuptools>=78.1.1, ensurepip removal). Remaining base-OS items are fix_deferred/will_not_fix; the gate policy (\--ignore-unfixed\, documented in docs/SECURITY.md) fails only on fixable findings.
+4. One residual finding (setuptools 70.3.0, CVE-2025-47273) was traced to the base image's ensurepip layer artifact, absent from the final filesystem (runtime: setuptools 84.2.1) — recorded as the single scoped exception in \.trivyignore\.
+5. Trivy 0.77 renamed \--ignore-file\ to \--ignorefile\ — fixed.
+
+Final verified run: GitHub Actions run 51985931642 (sha 238de50) — **all four jobs success** (quality/tests/SAST/deps/secrets, container build+Trivy, manifest validation, gate summary). The local \PASS_WITH_SKIPS\ verdict remains accurate for the authoring environment (no Docker daemon/Trivy locally).
