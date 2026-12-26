@@ -15,3 +15,4 @@ All scanning targets only this repository's code, its own container image, and i
 ## Known honesty constraints
 - Locally, Docker daemon unavailable + Trivy absent ⇒ container stages are `NOT_EXECUTED` (see evidence). CI runs them for real.
 - The local secret scanner is pattern-based; Gitleaks (CI) is the authoritative check.
+- Trivy gate policy (CI): fails on HIGH/CRITICAL findings **with published fixes** (`--ignore-unfixed`); unfixed base-OS findings remain visible in output. One scoped exception is documented in `.trivyignore` (CVE-2025-47273: base-image ensurepip-layer setuptools 70.3.0 artifact, deleted in the final filesystem; runtime uses setuptools ≥ 78.1.1 — verified by CI log analysis).

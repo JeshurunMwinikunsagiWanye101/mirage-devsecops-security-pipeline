@@ -50,15 +50,12 @@ jobs:
         run: docker build --provenance=false --sbom=false -t mirage-sample-app:${{ github.sha }} .
       - name: Install Trivy (official install script)
         run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
-      - name: Debug trivy finding target (temporary)
-        run: |
-          trivy image --format json --output /tmp/trivy.json --severity HIGH,CRITICAL --ignore-unfixed --skip-files "**/ensurepip/**" mirage-sample-app:${{ github.sha }} || true
-          python3 -c "import json; d=json.load(open('/tmp/trivy.json')); [print('TARGET:', r.get('Target'), '| CLASS:', r.get('Class'), '| TYPE:', r.get('Type'), '| PKGPATH:', v.get('PkgPath'), '| PKG:', v.get('PkgName'), v.get('InstalledVersion')) for r in d.get('Results', []) for v in (r.get('Vulnerabilities') or [])]"
       - name: Scan image (Trivy HIGH/CRITICAL gate)
         # Gate policy: fail on HIGH/CRITICAL findings that have a published fix
         # (--ignore-unfixed). Unfixed base-OS findings (fix_deferred/will_not_fix)
         # remain visible in the table output below but do not block the gate.
-        run: trivy image --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed --skip-files "**/ensurepip/**" mirage-sample-app:${{ github.sha }}
+        # .trivyignore documents one scoped exception (see that file).
+        run: trivy image --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed --ignore-file .trivyignore mirage-sample-app:${{ github.sha }}
 
   manifests:
     name: Validate Kubernetes manifests

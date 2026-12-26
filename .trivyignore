@@ -1,0 +1,8 @@
+# Scoped, documented Trivy exceptions (see docs/SECURITY.md).
+# CVE-2025-47273 (setuptools < 78.1.1): Trivy indexes the python:3.13-slim-bookworm
+# base image's ensurepip-bundled setuptools 70.3.0 wheel from a lower image layer.
+# That component is deleted in the final filesystem (Dockerfile removes ensurepip)
+# and the runtime uses setuptools >= 78.1.1 installed via pip. Verified by CI log
+# analysis (no setuptools 70.x metadata exists in the final image filesystem).
+# Review when the base image stops bundling the old wheel.
+CVE-2025-47273
