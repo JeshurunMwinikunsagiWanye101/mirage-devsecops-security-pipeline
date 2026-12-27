@@ -16,3 +16,8 @@ All scanning targets only this repository's code, its own container image, and i
 - Locally, Docker daemon unavailable + Trivy absent ⇒ container stages are `NOT_EXECUTED` (see evidence). CI runs them for real.
 - The local secret scanner is pattern-based; Gitleaks (CI) is the authoritative check.
 - Trivy gate policy (CI): fails on HIGH/CRITICAL findings **with published fixes** (`--ignore-unfixed`); unfixed base-OS findings remain visible in output. One scoped exception is documented in `.trivyignore` (CVE-2025-47273: base-image ensurepip-layer setuptools 70.3.0 artifact, deleted in the final filesystem; runtime uses setuptools ≥ 78.1.1 — verified by CI log analysis).
+
+## Re-verification 2026-12-27 (local Docker + Trivy image)
+
+Image rebuilt locally and scanned via exported tar with aquasec/trivy: without .trivyignore exactly 1 fixable HIGH remains (CVE-2025-47273, setuptools 70.3.0 ensurepip layer artifact; runtime setuptools 84.2.1); with the scoped ignore file the scan is clean (exit 0). The exception therefore remains necessary, narrow (single CVE), and justified; review it whenever the base image changes.
+
