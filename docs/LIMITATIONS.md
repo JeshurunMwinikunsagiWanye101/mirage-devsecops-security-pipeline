@@ -12,3 +12,6 @@
 - Deploy to an ephemeral review namespace per PR with smoke tests.
 - Fail the SBOM stage if a new dependency appears without a lockfile update.
 - Add DAST (e.g. OWASP ZAP baseline) against a locally started instance.
+
+- 2026-12-27 update: with Docker now available, the image was rebuilt and Trivy-scanned locally (tar input). Result identical to CI: one fixable HIGH (CVE-2025-47273 ensurepip layer artifact) suppressed by the scoped .trivyignore; all other fixable HIGH/CRITICAL remain gate-blocking. Exception review condition: remove when the base image stops bundling setuptools < 78.1.1 in ensurepip (re-test on each base bump).
+
